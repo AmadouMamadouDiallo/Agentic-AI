@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.DS_Store
+
+# Données locales et sorties générées
+data/raw/
+data/*.db
+data/chroma/
+outputs/
+evaluation_results/

@@ -1,0 +1,459 @@
+# Bibliothèque des 10 prompts de développement — MedAssist
+
+## 1. Architecture et conception globale du projet
+
+**Objectif :** concevoir une architecture cohérente avant de commencer le développement.
+
+```text
+Agis comme un architecte logiciel senior spécialisé en IA médicale,
+LLM locaux, RAG et systèmes multi-agents.
+
+Je développe MedAssist, un assistant local permettant de générer
+des synthèses descriptives des informations de santé d'un patient
+à partir d'un dataset structuré.
+
+Architecture souhaitée :
+- 4 agents : Planner, Writer, Verifier et Corrector.
+- Orchestration avec LangGraph.
+- LLM local avec Ollama et Mistral.
+- Base de données SQLite en lecture seule.
+- RAG avec ChromaDB.
+- Interface utilisateur Streamlit.
+- Export PDF avec ReportLab.
+- Validation humaine obligatoire avant export.
+
+Contraintes :
+- Ne jamais modifier les données médicales sources.
+- Ne jamais inventer une information patient.
+- Chaque affirmation doit être traçable.
+- Ne pas produire de diagnostic ou de recommandation thérapeutique.
+- Bloquer l'export si le rapport n'est pas vérifié et approuvé.
+
+Propose :
+1. Une architecture détaillée.
+2. Les responsabilités de chaque agent.
+3. Les flux de données.
+4. Les interactions entre les composants.
+5. Une arborescence de fichiers Python.
+6. Les mécanismes de sécurité et de gestion des erreurs.
+
+Justifie les choix techniques et identifie les risques
+d'architecture avant toute implémentation.
+```
+
+## 2. Développement d'un agent LLM
+
+**Objectif :** développer individuellement le Planner, Writer, Verifier ou Corrector.
+
+```text
+Agis comme un ingénieur IA senior spécialisé en agents LLM
+et en architectures multi-agents avec LangGraph.
+
+Je souhaite développer l'agent suivant : [NOM_AGENT].
+
+Son rôle dans MedAssist est :
+[DESCRIPTION DE SA RESPONSABILITÉ].
+
+Contexte technique :
+- Python.
+- Ollama / Mistral.
+- LangGraph.
+- SQLite.
+- ChromaDB.
+- État partagé MedAssistState.
+
+Avant de coder :
+1. Identifie les entrées et sorties de l'agent.
+2. Définis précisément son contrat fonctionnel.
+3. Identifie les outils auxquels il peut accéder.
+4. Définis les règles de validation.
+5. Définis les cas d'erreur.
+
+Ensuite, propose une implémentation Python complète,
+modulaire et typée.
+
+Contraintes :
+- Respecter les interfaces existantes.
+- Ne pas modifier les responsabilités des autres agents.
+- Ne pas inventer de données.
+- Ne pas contourner les règles de sécurité.
+- Ajouter des logs explicites.
+- Gérer les exceptions sans masquer les erreurs.
+
+Fournis également des tests unitaires avec pytest.
+```
+
+## 3. Conception des prompts système des agents
+
+**Objectif :** écrire des instructions robustes pour les agents.
+
+```text
+Agis comme un expert en prompt engineering pour les LLM médicaux.
+
+Je veux rédiger le prompt système de l'agent [NOM_AGENT]
+dans MedAssist.
+
+Son rôle est : [RÔLE].
+
+Il reçoit :
+[ENTRÉES].
+
+Il doit produire :
+[SORTIES ATTENDUES].
+
+Rédige un prompt système structuré comprenant :
+
+1. Identité et responsabilité de l'agent.
+2. Objectif principal.
+3. Informations autorisées.
+4. Actions autorisées et interdites.
+5. Règles de traçabilité.
+6. Gestion des données manquantes.
+7. Gestion des contradictions.
+8. Format de sortie JSON strict.
+9. Gestion des erreurs.
+10. Exemples de comportements corrects et incorrects.
+
+Le prompt doit empêcher :
+- L'invention de données patient.
+- Les extrapolations médicales.
+- Les conclusions diagnostiques non justifiées.
+- La modification des valeurs sources.
+- La confusion entre données réelles et données fictives.
+
+Optimise le prompt pour un modèle local Mistral.
+Évite les instructions ambiguës et les règles redondantes.
+```
+
+## 4. Développement des outils métier (Tools)
+
+**Objectif :** créer les fonctions utilisées par les agents.
+
+```text
+Agis comme un développeur Python senior spécialisé dans
+les outils pour agents IA et les systèmes médicaux.
+
+Je souhaite développer l'outil suivant :
+[NOM_OUTIL].
+
+Fonction attendue :
+[DESCRIPTION].
+
+Contexte MedAssist :
+- Dataset médical synthétique.
+- SQLite en lecture seule.
+- LangGraph.
+- Python.
+- Agents Planner, Writer, Verifier et Corrector.
+
+Développe une fonction robuste comprenant :
+
+1. Une signature Python claire.
+2. Des annotations de types.
+3. Une validation stricte des entrées.
+4. Une gestion des identifiants patients inconnus.
+5. Une gestion des valeurs nulles et données manquantes.
+6. Des exceptions explicites.
+7. Un format de retour standardisé.
+8. Des logs.
+9. Des tests unitaires.
+
+Contraintes :
+- Ne jamais modifier la base de données.
+- Ne jamais retourner des données d'un autre patient.
+- Ne pas inventer de valeurs manquantes.
+- Ne pas exposer d'informations non nécessaires.
+
+Vérifie également la compatibilité avec les autres outils
+et l'état partagé LangGraph.
+```
+
+## 5. Développement et intégration du RAG
+
+**Objectif :** construire le système de récupération documentaire.
+
+```text
+Agis comme un ingénieur spécialisé en RAG, embeddings
+et bases vectorielles.
+
+Je développe le RAG de MedAssist avec :
+- Ollama / Mistral.
+- ChromaDB.
+- Embeddings locaux.
+- Documents médicaux synthétiques de référence.
+
+Je souhaite développer :
+[INGESTION / CHUNKING / EMBEDDING / RETRIEVAL / RE-RANKING].
+
+Propose une implémentation complète qui précise :
+
+1. Le chargement des documents.
+2. Le nettoyage et la normalisation.
+3. La stratégie de découpage en chunks.
+4. Les métadonnées à conserver.
+5. Le choix du modèle d'embeddings.
+6. L'indexation ChromaDB.
+7. La recherche vectorielle.
+8. La gestion des documents non pertinents.
+9. La restitution des sources.
+10. Les tests de qualité du retrieval.
+
+Distingue clairement :
+- Les documents servant de références rédactionnelles.
+- Les données médicales propres au patient.
+
+Le RAG ne doit jamais introduire une information issue
+d'un document de référence dans le dossier médical du patient.
+```
+
+## 6. Développement des scripts d'ingestion et de preprocessing
+
+**Objectif :** automatiser la préparation des données.
+
+```text
+Agis comme un Data Engineer senior spécialisé en Python,
+Pandas, SQLite et pipelines de données.
+
+Je souhaite développer le script :
+[NOM_SCRIPT].
+
+Il doit traiter les données de MedAssist.
+
+Sources :
+- data/raw/patients.xlsx
+- data/medical_reports/
+- autres fichiers éventuels.
+
+Objectif :
+[DESCRIPTION DU TRAITEMENT].
+
+Développe un pipeline comprenant :
+
+1. Chargement des données.
+2. Vérification du schéma.
+3. Contrôle des types.
+4. Détection des valeurs manquantes.
+5. Détection des doublons.
+6. Contrôle de cohérence.
+7. Transformation des données.
+8. Enregistrement de la sortie.
+9. Logs et statistiques.
+10. Gestion des erreurs.
+
+Contraintes :
+- Le fichier source reste immuable.
+- Les transformations doivent être reproductibles.
+- Les données manquantes ne doivent pas être remplacées
+  arbitrairement.
+- Le script doit pouvoir être relancé sans créer de doublons.
+- Les erreurs doivent être clairement identifiées.
+
+Fournis le script complet et une commande PowerShell
+pour l'exécuter depuis la racine du projet.
+```
+
+## 7. Orchestration LangGraph et Human-in-the-Loop
+
+**Objectif :** intégrer les agents et sécuriser les transitions.
+
+```text
+Agis comme un expert LangGraph spécialisé dans les
+architectures multi-agents avec validation humaine.
+
+Je souhaite développer ou modifier :
+src/orchestrator/graph.py
+
+Architecture :
+Planner → Tools → Writer → Verifier
+                    ↓
+              Corrector si nécessaire
+                    ↓
+             Validation médecin
+                    ↓
+                Export PDF
+
+Exigences :
+
+1. Définir un état partagé MedAssistState cohérent.
+2. Définir les nœuds et leurs responsabilités.
+3. Définir les transitions conditionnelles.
+4. Gérer les erreurs et les interruptions.
+5. Utiliser un checkpointer pour conserver les workflows.
+6. Implémenter interrupt() pour la validation humaine.
+7. Gérer les demandes de modification du médecin.
+8. Limiter le nombre de révisions.
+9. Exiger une approbation explicite.
+10. Relancer le Verifier avant tout export.
+
+L'export doit être impossible si :
+- Le rapport est invalide.
+- Le médecin n'a pas explicitement approuvé.
+- L'export n'a pas été demandé.
+
+Respecte les interfaces et le code existants.
+Ne réécris pas toute l'architecture sans justification.
+
+Fournis le code, les transitions et les tests d'intégration.
+```
+
+## 8. Développement du Verifier et du Corrector
+
+**Objectif :** sécuriser la qualité des comptes rendus.
+
+```text
+Agis comme un ingénieur spécialisé en validation déterministe,
+fiabilité des LLM et systèmes d'IA à contraintes fortes.
+
+Je souhaite développer ou améliorer :
+[VERIFIER / CORRECTOR].
+
+Pour le Verifier, contrôler :
+- Identité du patient.
+- Présence des huit sections obligatoires.
+- Provenance des informations.
+- Traçabilité des affirmations.
+- Cohérence des valeurs numériques.
+- Respect des avertissements sur les données synthétiques.
+- Absence d'informations non justifiées.
+
+Pour le Corrector :
+- Identifier les anomalies.
+- Reconstruire le rapport à partir des données sources fiables.
+- Ne pas conserver les affirmations non vérifiées.
+- Respecter le format attendu.
+- Soumettre le rapport reconstruit à une nouvelle vérification.
+
+Définis :
+1. Les règles déterministes.
+2. Les formats de sortie.
+3. Les erreurs bloquantes.
+4. Les stratégies de récupération.
+5. Les limites du système.
+6. Les tests unitaires.
+7. Les tests adversariaux.
+
+Le Corrector ne doit jamais transformer une anomalie détectée
+en affirmation médicale non justifiée.
+
+La réussite du Corrector ne doit être déclarée
+qu'après une nouvelle validation positive du Verifier.
+```
+
+## 9. Développement de l'interface Streamlit et export PDF
+
+**Objectif :** construire l'interface utilisateur finale.
+
+```text
+Agis comme un développeur Full Stack Python spécialisé
+en Streamlit, LangGraph et ReportLab.
+
+Je souhaite développer ou améliorer :
+[COMPOSANT / FONCTIONNALITÉ].
+
+Dans MedAssist, le médecin doit pouvoir :
+
+1. Rechercher un patient.
+2. Sélectionner son dossier.
+3. Formuler une demande.
+4. Lancer l'analyse.
+5. Consulter le compte rendu.
+6. Consulter les résultats de vérification.
+7. Prévisualiser le PDF.
+8. Approuver le rapport.
+9. Demander une modification.
+10. Refuser définitivement le rapport.
+
+Contraintes :
+- L'interface doit refléter l'état réel du graphe.
+- Une interruption LangGraph doit être correctement reprise.
+- La prévisualisation PDF ne vaut jamais approbation.
+- Le PDF final ne peut être généré qu'après validation humaine.
+- Le refus doit bloquer l'export.
+- Les erreurs doivent être affichées clairement.
+
+Propose une interface claire et professionnelle,
+avec une gestion correcte de st.session_state.
+
+Respecte les fonctions et interfaces déjà présentes.
+Fournis les tests nécessaires.
+```
+
+## 10. Tests, benchmark et évaluation globale
+
+**Objectif :** mesurer objectivement la fiabilité du système.
+
+```text
+Agis comme un ingénieur QA et ML Evaluation spécialisé
+dans les applications LLM médicales.
+
+Je souhaite construire une suite complète d'évaluation
+pour MedAssist.
+
+Modèle principal : Mistral via Ollama.
+
+Évalue les dimensions suivantes :
+
+A. Qualité technique :
+- First-pass validity rate.
+- Claim traceability rate.
+- Eight-section compliance rate.
+- Numeric drift-free rate.
+
+B. Robustesse :
+- Corrector detection rate.
+- Corrector recovery rate.
+- Taux d'erreurs du pipeline.
+- Résistance aux injections de faits non justifiés.
+- Gestion des identifiants patients inconnus.
+
+C. Performance :
+- Latence P50.
+- Latence P95.
+- Temps de génération.
+- Temps de vérification.
+- Temps total de révision.
+
+D. Validation humaine :
+- First-shot approval rate.
+- Mean revisions per case.
+- Definitive rejection rate.
+
+E. Intégration :
+- Tests unitaires.
+- Tests des outils.
+- Tests des agents.
+- Tests LangGraph.
+- Tests Streamlit end-to-end.
+- Vérification du blocage de l'export sans approbation.
+
+Développe des scripts Python reproductibles avec :
+- Des jeux de tests contrôlés.
+- Des résultats JSON et CSV.
+- Des logs.
+- Des métriques calculées automatiquement.
+- Une séparation entre résultats simulés et décisions humaines réelles.
+
+N'invente jamais de résultats.
+Précise les limites méthodologiques de chaque indicateur.
+```
+
+---
+
+# Ordre recommandé d'utilisation
+
+| Ordre | Prompt | Livrable principal |
+|---:|---|---|
+| 1 | Architecture | Architecture technique |
+| 2 | Agents | Classes et fonctions des agents |
+| 3 | Prompts système | Instructions des agents |
+| 4 | Tools | Outils métier |
+| 5 | RAG | Pipeline vectoriel |
+| 6 | Scripts | Ingestion et preprocessing |
+| 7 | LangGraph | Orchestrateur |
+| 8 | Verifier / Corrector | Validation et récupération |
+| 9 | Streamlit / PDF | Interface utilisateur |
+| 10 | Évaluation | Benchmark et tests |
+
+**Règle fondamentale :** avant de demander à un LLM de modifier un fichier existant, fournis-lui le fichier actuel, les interfaces dont il dépend et les erreurs rencontrées. Demande-lui de préserver les fonctionnalités validées et de proposer un diff avant une réécriture complète.
+
+C'est particulièrement important pour MedAssist, où une modification de `graph.py`, `corrector.py` ou `streamlit_app.py` peut affecter plusieurs composants déjà validés.

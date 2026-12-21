@@ -1,0 +1,19 @@
+# LLM et orchestration
+langgraph
+langchain-core
+langchain-ollama
+
+# Données
+pandas
+openpyxl
+pydantic
+
+# RAG
+chromadb
+sentence-transformers
+pypdf
+
+# Interface et PDF
+streamlit
+reportlab
+pypdfium2
